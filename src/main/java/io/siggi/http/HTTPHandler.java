@@ -440,6 +440,10 @@ final class HTTPHandler {
 					// Cleared so an error before the next request's Host header
 					// doesn't report the previous request's host
 					host = null;
+					// Back to the socket's own address, so only this request's
+					// X-Forwarded-For can change it, not an earlier request's
+					inetAddress = realInetAddress;
+					ip = inetAddress.getHostAddress();
 					deadlineIn.clearDeadline();
 					String request = "";
 					send408 = true;
