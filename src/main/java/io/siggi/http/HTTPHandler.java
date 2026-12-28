@@ -496,6 +496,9 @@ final class HTTPHandler {
 					System.err.print("SiggiHTTP: error while handling a request: " + stackTrace);
 					if (!wrote) {
 						try {
+							// Drop the headers the handler set before it failed,
+							// like the other error pages do
+							resetHeaders();
 							String details;
 							if (server.isDevMode()) {
 								details = "An error has occurred. The details of this problem are shown below.<br>\n<hr>\n<pre style=\"font-family: Monaco; font-size: 10px\">" + HTMLUtils.htmlentities(stackTrace, false) + "</pre>\n";

@@ -36,6 +36,12 @@ class ErrorPageTest {
 		server.getResponderRegistry(null).register("/error", request -> {
 			throw APP_ERROR;
 		});
+		server.getResponderRegistry(null).register("/headers-then-error", request -> {
+			request.response.setHeader("X-Handler-Header", "leaked");
+			request.response.setHeader("Set-Cookie", "session=abc");
+			request.response.setHeader("Content-Type", "application/json");
+			throw APP_ERROR;
+		});
 		serverSocket = new ServerSocket(0);
 		Thread acceptor = new Thread(() -> {
 			while (!serverSocket.isClosed()) {
@@ -95,6 +101,16 @@ class ErrorPageTest {
 			uri.append('a');
 		}
 		return uri.toString();
+	}
+
+	@Test
+	void handlerHeadersAreNotSentWithThe500Page() throws IOException {
+		Response response = send("GET /headers-then-error HTTP/1.1\r\nHost: x\r\n\r\n");
+		assertEquals("HTTP/1.1 500 Internal Server Error", response.statusLine);
+		assertNull(response.header("X-Handler-Header"));
+		assertNull(response.header("Set-Cookie"));
+		assertEquals("text/html; charset=utf-8", response.header("Content-Type"));
+		assertTrue(response.body.contains("<h1>500 Internal Server Error</h1>"), response.body);
 	}
 
 	@Test
