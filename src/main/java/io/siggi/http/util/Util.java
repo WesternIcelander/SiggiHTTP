@@ -145,14 +145,12 @@ public class Util {
 					writeTo = val;
 				} else if (c == 0x25) { // %
 					inn.mark(2);
-					int a = inn.read();
-					int b = inn.read();
-					try {
-						String s = new String(new byte[]{(byte) a, (byte) b});
-						writeTo.write(Integer.parseInt(s, 16));
-					} catch (NumberFormatException e) {
+					int decoded = hexByte(inn.read(), inn.read());
+					if (decoded == -1) {
 						writeTo.write(c);
 						inn.reset();
+					} else {
+						writeTo.write(decoded);
 					}
 				} else if (c == 0x2B) { // +
 					writeTo.write(0x20);
@@ -259,16 +257,12 @@ public class Util {
 					out.write(0x20);
 				} else if (c == 0x25) { // %
 					in.mark(2);
-					int a1 = in.read();
-					int a2 = in.read();
-					if (a1 != -1 && a2 != -1) {
-						try {
-							int a3 = Integer.parseInt(new String(new byte[]{(byte) a1, (byte) a2}), 16);
-							out.write(a3);
-						} catch (NumberFormatException nfe) {
-							out.write(c);
-							in.reset();
-						}
+					int decoded = hexByte(in.read(), in.read());
+					if (decoded == -1) {
+						out.write(c);
+						in.reset();
+					} else {
+						out.write(decoded);
 					}
 				} else {
 					out.write(c);
@@ -500,18 +494,31 @@ public class Util {
 	}
 
 	public static byte[] hexToBytes(String data) {
-		try {
-			int length = data.length();
-			if (length % 2 != 0) throw new IllegalArgumentException("Invalid hex");
-			byte[] output = new byte[length / 2];
-			for (int i = 0; i < output.length; i++) {
-				int pos = i * 2;
-				output[i] = (byte) Integer.parseInt(data.substring(pos, pos + 2), 16);
-			}
-			return output;
-		} catch (NumberFormatException nfe) {
-			throw new IllegalArgumentException("Invalid hex");
+		int length = data.length();
+		if (length % 2 != 0) throw new IllegalArgumentException("Invalid hex");
+		byte[] output = new byte[length / 2];
+		for (int i = 0; i < output.length; i++) {
+			int pos = i * 2;
+			int value = hexByte(data.charAt(pos), data.charAt(pos + 1));
+			if (value == -1) throw new IllegalArgumentException("Invalid hex");
+			output[i] = (byte) value;
 		}
+		return output;
+	}
+
+	/**
+	 * Decodes two hex digits into a byte. Unlike Integer.parseInt, this
+	 * doesn't accept a sign.
+	 *
+	 * @return the byte from 0 to 255, or -1 if either isn't a hex digit
+	 */
+	private static int hexByte(int high, int low) {
+		int h = Character.digit(high, 16);
+		int l = Character.digit(low, 16);
+		if (h == -1 || l == -1 || high > 0x7F || low > 0x7F) {
+			return -1;
+		}
+		return (h << 4) | l;
 	}
 
 	/**
