@@ -471,7 +471,7 @@ final class HTTPHandler {
 					if (s == -1) {
 						s = request.length();
 					}
-					String method = request.substring(0, s).toUpperCase();
+					String method = request.substring(0, s).toUpperCase(Locale.ROOT);
 					usingHeadMethod = method.equals("HEAD");
 					cleanupTasks.clear();
 					processRequest(request);
@@ -948,13 +948,13 @@ final class HTTPHandler {
 				requestBody = stream;
 			}
 			if (contentStream != null) {
-				if (!server.isIgnoringMultipartFormData() && incomingContentType.toLowerCase().contains("multipart/form-data")) { // MULTIPART FORM
+				if (!server.isIgnoringMultipartFormData() && incomingContentType.toLowerCase(Locale.ROOT).contains("multipart/form-data")) { // MULTIPART FORM
 					if (uploadLimit > 0L && incomingContentLength > uploadLimit) {
 						tooBig();
 						return;
 					}
 					int currentPostSize = 0;
-					int boundaryPos = incomingContentType.toLowerCase().indexOf("boundary=");
+					int boundaryPos = incomingContentType.toLowerCase(Locale.ROOT).indexOf("boundary=");
 					if (boundaryPos == -1) {
 						badRequest();
 						return;
@@ -1042,7 +1042,7 @@ final class HTTPHandler {
 						// we consumed it
 						contentStream = null;
 					}
-				} else if (method.equals("POST") && incomingContentType.toLowerCase().contains("application/x-www-form-urlencoded")) {
+				} else if (method.equals("POST") && incomingContentType.toLowerCase(Locale.ROOT).contains("application/x-www-form-urlencoded")) {
 					// only POST bodies are forms; a PUT with this Content-Type (curl --data-binary's default) is raw data
 					try {
 						postData = new String(readFormBody(contentStream, incomingContentLength, postLimit));

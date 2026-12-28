@@ -1,6 +1,7 @@
 package io.siggi.http.registry;
 
 import java.util.List;
+import java.util.Locale;
 
 class ResponderRegistryOld implements ResponderRegistryI {
 
@@ -21,8 +22,8 @@ class ResponderRegistryOld implements ResponderRegistryI {
 			String requestPath = path;
 			String responderPath = responder.path;
 			if (!responder.caseSensitive) {
-				requestPath = requestPath.toLowerCase();
-				responderPath = responderPath.toLowerCase();
+				requestPath = requestPath.toLowerCase(Locale.ROOT);
+				responderPath = responderPath.toLowerCase(Locale.ROOT);
 			}
 			if (requestPath.equals(responderPath) && (responder.includeSubpath || !isDirectoryRequest || responder.endSlash)) {
 				return responder;

@@ -22,6 +22,7 @@ import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
 
@@ -229,7 +230,7 @@ public class Util {
 				if (a < 16) {
 					sb.append("0");
 				}
-				sb.append(Integer.toString(a, 16).toUpperCase());
+				sb.append(Integer.toString(a, 16).toUpperCase(Locale.ROOT));
 			} else {
 				sb.append((char) b);
 			}

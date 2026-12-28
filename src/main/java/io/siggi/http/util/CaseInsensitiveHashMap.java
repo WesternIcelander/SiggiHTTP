@@ -2,6 +2,7 @@ package io.siggi.http.util;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -11,7 +12,7 @@ public class CaseInsensitiveHashMap<V> implements Map<String, V> {
 	private final Map<String, String> mappings;
 
 	private String getMapping(String str) {
-		String lc = str.toLowerCase();
+		String lc = str.toLowerCase(Locale.ROOT);
 		String m = mappings.get(lc);
 		if (m == null) {
 			mappings.put(lc, m = str);
@@ -20,7 +21,7 @@ public class CaseInsensitiveHashMap<V> implements Map<String, V> {
 	}
 
 	private void clearMapping(String str) {
-		mappings.remove(str.toLowerCase());
+		mappings.remove(str.toLowerCase(Locale.ROOT));
 	}
 
 	public CaseInsensitiveHashMap() {

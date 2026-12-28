@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Properties;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.function.Supplier;
@@ -63,7 +64,7 @@ public class ZipFileResponder implements HTTPResponder {
 				if (acceptedEncoding.contains(";")) {
 					acceptedEncoding = acceptedEncoding.substring(0, acceptedEncoding.indexOf(";")).trim();
 				}
-				switch (acceptedEncoding.toLowerCase()) {
+				switch (acceptedEncoding.toLowerCase(Locale.ROOT)) {
 					case "br":
 						allowBrotli = true;
 						break;

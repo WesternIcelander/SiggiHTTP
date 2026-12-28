@@ -12,6 +12,7 @@ import java.io.OutputStreamWriter;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.Locale;
 
 import static io.siggi.http.util.HTMLUtils.htmlentities;
 
@@ -61,7 +62,7 @@ public class VirtualFileSystemResponder implements HTTPResponder {
 				return;
 			}
 		}
-		if (request.url.toLowerCase().startsWith(mountPath + "/") || request.url.toLowerCase().equals(mountPath)) {
+		if (request.url.toLowerCase(Locale.ROOT).startsWith(mountPath + "/") || request.url.toLowerCase(Locale.ROOT).equals(mountPath)) {
 			String access = request.url.substring(mountPath.length());
 			File root = new File(realPath.isEmpty() ? "/" : realPath);
 			File file = resolveInsideRoot(root, access);

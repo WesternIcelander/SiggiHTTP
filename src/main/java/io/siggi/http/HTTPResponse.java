@@ -12,6 +12,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * The object to send responses to. This object extends
@@ -323,7 +324,7 @@ public class HTTPResponse extends OutputStream {
 
 	public void handleRequestWithFile(File f) throws IOException {
 		throwIOIfClosed();
-		switch (request.method.toUpperCase()) {
+		switch (request.method.toUpperCase(Locale.ROOT)) {
 			case "GET":
 			case "HEAD": {
 				returnFile(f);

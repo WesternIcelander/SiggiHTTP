@@ -7,6 +7,7 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.zip.GZIPOutputStream;
 
@@ -40,7 +41,7 @@ public class CompressedStreamProvider {
                         }
                     }
                 }
-                acceptedTypes.put(args[0].trim().toLowerCase(), preference);
+                acceptedTypes.put(args[0].trim().toLowerCase(Locale.ROOT), preference);
             }
         }
         if (acceptedTypes.isEmpty()) return request.response;

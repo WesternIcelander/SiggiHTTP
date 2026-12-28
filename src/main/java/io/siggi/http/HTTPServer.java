@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
@@ -305,7 +306,7 @@ public final class HTTPServer {
 		if (hostname.endsWith(":" + port)) {
 			hostname = hostname.substring(0, hostname.lastIndexOf(":"));
 		}
-		HTTPResponderRegistry httprr = responderRegistryMap.get(hostname.toLowerCase());
+		HTTPResponderRegistry httprr = responderRegistryMap.get(hostname.toLowerCase(Locale.ROOT));
 		if (httprr == null) {
 			httprr = responderRegistry;
 		}
@@ -326,9 +327,9 @@ public final class HTTPServer {
 			hostname = hostname.substring(0, hostname.lastIndexOf(":"));
 		}
 		if (registry == responderRegistry) {
-			responderRegistryMap.remove(hostname.toLowerCase());
+			responderRegistryMap.remove(hostname.toLowerCase(Locale.ROOT));
 		} else {
-			responderRegistryMap.put(hostname.toLowerCase(), registry);
+			responderRegistryMap.put(hostname.toLowerCase(Locale.ROOT), registry);
 		}
 	}
 
@@ -384,7 +385,7 @@ public final class HTTPServer {
 	 * @param mimeType the mime type for the extension
 	 */
 	public void setMimeType(String extension, String mimeType) {
-		extension = extension.toLowerCase();
+		extension = extension.toLowerCase(Locale.ROOT);
 		if (mimeType == null) {
 			mimeTypes.remove(extension);
 		} else {
@@ -399,7 +400,7 @@ public final class HTTPServer {
 	 * @return the mime type
 	 */
 	public String getMimeType(String extension) {
-		return mimeTypes.getOrDefault(extension.toLowerCase(), "application/x-octet-stream");
+		return mimeTypes.getOrDefault(extension.toLowerCase(Locale.ROOT), "application/x-octet-stream");
 	}
 
 	private final Set<IP> trustedIPs = new HashSet<>();
