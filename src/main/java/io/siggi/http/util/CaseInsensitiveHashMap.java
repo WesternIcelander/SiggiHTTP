@@ -79,7 +79,9 @@ public class CaseInsensitiveHashMap<V> implements Map<String, V> {
 			return null;
 		}
 		String key = (String) k;
-		return map.get(getMapping(key));
+		V old = map.remove(getMapping(key));
+		clearMapping(key);
+		return old;
 	}
 
 	@Override
